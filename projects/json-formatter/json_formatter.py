@@ -8,8 +8,10 @@ from pathlib import Path
 def format_json(text: str, minify: bool = False, sort_keys: bool = False) -> str:
     value = json.loads(text)
     if minify:
-        return json.dumps(value, separators=(",", ":"), sort_keys=sort_keys)
-    return json.dumps(value, indent=2, sort_keys=sort_keys) + "\n"
+        return json.dumps(
+            value, ensure_ascii=False, separators=(",", ":"), sort_keys=sort_keys
+        )
+    return json.dumps(value, ensure_ascii=False, indent=2, sort_keys=sort_keys) + "\n"
 
 
 def main() -> None:
