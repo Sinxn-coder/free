@@ -24,6 +24,11 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="print lines that do not match the regular expression",
     )
+    parser.add_argument(
+        "--count",
+        action="store_true",
+        help="print only the number of matching lines",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -33,8 +38,12 @@ def main(argv: list[str] | None = None) -> None:
 
     try:
         with args.file.open("r", encoding="utf-8", newline="") as source:
-            for line in filter_lines(source, pattern, args.invert):
-                sys.stdout.buffer.write(line.encode("utf-8"))
+            if args.count:
+                count = sum(1 for _ in filter_lines(source, pattern, args.invert))
+                sys.stdout.buffer.write(f"{count}\n".encode("utf-8"))
+            else:
+                for line in filter_lines(source, pattern, args.invert):
+                    sys.stdout.buffer.write(line.encode("utf-8"))
     except (OSError, UnicodeError) as error:
         parser.error(f"cannot read {args.file}: {error}")
 
