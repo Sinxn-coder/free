@@ -9,6 +9,11 @@ from analyze import format_size, largest_files, main
 
 
 class AnalyzeTests(unittest.TestCase):
+    def test_rejects_non_positive_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "limit must be positive"):
+                largest_files(Path(directory), 0)
+
     def test_returns_largest_files_first(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
