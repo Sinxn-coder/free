@@ -9,6 +9,13 @@ from csv_summary import CsvSummaryError, main, summarize_csv
 
 
 class CsvSummaryTests(unittest.TestCase):
+    def test_rejects_blank_column_names(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(directory, "name,\nAda,London\n")
+
+            with self.assertRaisesRegex(CsvSummaryError, "blank column names"):
+                summarize_csv(path)
+
     def write_csv(self, directory: str, content: str) -> Path:
         path = Path(directory) / "input.csv"
         path.write_text(content, encoding="utf-8")
