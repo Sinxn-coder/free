@@ -5,6 +5,8 @@ from pathlib import Path
 
 
 def render(root: Path, max_depth: int = 3, no_hidden: bool = False) -> list[str]:
+    if max_depth < 0:
+        raise ValueError("max_depth cannot be negative")
     lines = [root.name]
 
     def visit(directory: Path, prefix: str, depth: int) -> None:

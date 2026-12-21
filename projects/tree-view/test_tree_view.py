@@ -6,6 +6,11 @@ from tree_view import render
 
 
 class TreeViewTests(unittest.TestCase):
+    def test_rejects_negative_max_depth(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "cannot be negative"):
+                render(Path(directory), max_depth=-1)
+
     def test_renders_nested_names(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
