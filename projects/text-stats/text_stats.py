@@ -1,7 +1,7 @@
 """Report basic statistics for text."""
 
 import argparse
-from collections import Counter
+import math
 from pathlib import Path
 import re
 
@@ -22,7 +22,7 @@ def statistics(text: str) -> dict[str, int]:
         "characters": len(text),
         "words": len(words),
         "lines": text.count("\n") + (1 if text else 0),
-        "reading_minutes": max(1, round(len(words) / 200)),
+        "reading_minutes": math.ceil(len(words) / 200) if words else 0,
         "unique_words": len(set(words)),
         "paragraphs": paragraphs,
     }
