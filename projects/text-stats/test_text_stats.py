@@ -4,6 +4,12 @@ from text_stats import statistics
 
 
 class TextStatsTests(unittest.TestCase):
+    def test_reading_time_uses_one_minute_per_started_200_words(self):
+        self.assertEqual(statistics("word " * 201)["reading_minutes"], 2)
+
+    def test_empty_text_has_zero_reading_minutes(self):
+        self.assertEqual(statistics("")["reading_minutes"], 0)
+
     def test_counts_text(self):
         result = statistics("Hello world\nHello")
         self.assertEqual(result["words"], 3)
