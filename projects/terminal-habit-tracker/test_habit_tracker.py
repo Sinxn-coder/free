@@ -9,6 +9,10 @@ import habit_tracker
 
 
 class HabitTrackerCoreTests(unittest.TestCase):
+    def test_add_rejects_empty_habit_name(self):
+        with self.assertRaisesRegex(SystemExit, "cannot be empty"):
+            habit_tracker.add_habit({}, "   ")
+
     def test_streak_counts_consecutive_days_starting_today(self):
         today = date(2026, 9, 22)
         completed_dates = [
