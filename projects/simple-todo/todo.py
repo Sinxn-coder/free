@@ -11,7 +11,13 @@ DATA_FILE = Path(__file__).with_name("todos.json")
 def load() -> list[dict]:
     if not DATA_FILE.exists():
         return []
-    return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    try:
+        items = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"todo file contains invalid JSON: {error}") from error
+    if not isinstance(items, list):
+        raise ValueError("todo file must contain a JSON list")
+    return items
 
 
 def save(items: list[dict]) -> None:

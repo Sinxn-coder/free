@@ -7,6 +7,14 @@ import todo
 
 
 class TodoTests(unittest.TestCase):
+    def test_load_rejects_malformed_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "todos.json"
+            path.write_text("{invalid", encoding="utf-8")
+            with patch.object(todo, "DATA_FILE", path):
+                with self.assertRaisesRegex(ValueError, "invalid JSON"):
+                    todo.load()
+
     def test_add_and_complete(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(todo, "DATA_FILE", Path(directory) / "todos.json"):
