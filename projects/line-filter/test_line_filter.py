@@ -28,6 +28,16 @@ class FilterLinesTests(unittest.TestCase):
 
 
 class CommandLineTests(unittest.TestCase):
+    def test_count_option_prints_matching_line_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "input.txt"
+            file.write_text("match\nother\nmatch\n", encoding="utf-8")
+
+            result = self.run_cli("match", file, "--count")
+
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, b"2\n")
+
     def run_cli(self, pattern, file, *options):
         return subprocess.run(
             [sys.executable, str(SCRIPT), pattern, str(file), *options],
