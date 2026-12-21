@@ -7,6 +7,10 @@ from quotes import QUOTES, random_quote
 
 
 class QuoteTests(unittest.TestCase):
+    def test_unknown_category_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "unknown category"):
+            random_quote("missing")
+
     def test_category_returns_matching_quote(self):
         self.assertEqual(random_quote("focus", seed=1), "The secret of getting ahead is getting started.")
 
