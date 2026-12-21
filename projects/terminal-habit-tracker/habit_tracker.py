@@ -34,6 +34,8 @@ def save_habits(habits: dict) -> None:
 
 
 def add_habit(habits: dict, name: str) -> None:
+    if not name.strip():
+        raise SystemExit("Habit name cannot be empty")
     if name in habits:
         raise SystemExit(f"Habit already exists: {name}")
 
