@@ -4,6 +4,9 @@ from json_formatter import format_json
 
 
 class JsonFormatterTests(unittest.TestCase):
+    def test_preserves_unicode_characters(self):
+        self.assertEqual(format_json('{"name":"José"}'), '{\n  "name": "José"\n}\n')
+
     def test_pretty_prints_json(self):
         self.assertEqual(format_json('{"name":"Ada"}'), '{\n  "name": "Ada"\n}\n')
 
