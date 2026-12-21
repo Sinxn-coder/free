@@ -4,6 +4,10 @@ from convert import convert
 
 
 class ConvertTests(unittest.TestCase):
+    def test_converts_italic_text(self):
+        result = convert("This is *important*.")
+        self.assertIn("<em>important</em>", result)
+
     def test_converts_headings_and_bold_text(self):
         result = convert("# Title\n\nThis is **important**.")
         self.assertIn("<h1>Title</h1>", result)
