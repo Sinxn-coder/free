@@ -5,6 +5,10 @@ from password_generator import generate_password
 
 
 class PasswordGeneratorTests(unittest.TestCase):
+    def test_rejects_non_boolean_use_symbols(self):
+        with self.assertRaisesRegex(TypeError, "use_symbols must be a boolean"):
+            generate_password(10, use_symbols="yes")
+
     def test_includes_every_enabled_category(self):
         password = generate_password(20, use_symbols=False)
         self.assertEqual(len(password), 20)
