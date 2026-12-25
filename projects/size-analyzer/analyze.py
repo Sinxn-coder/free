@@ -15,7 +15,17 @@ def format_size(size: int) -> str:
 
 
 def largest_files(directory: Path, limit: int = 10) -> list[tuple[int, Path]]:
-    files = [(path.stat().st_size, path) for path in directory.rglob("*") if path.is_file()]
+    if limit < 1:
+        raise ValueError("limit must be positive")
+    if not directory.is_dir():
+        raise NotADirectoryError(f"not a directory: {directory}")
+    files: list[tuple[int, Path]] = []
+    for path in directory.rglob("*"):
+        if path.is_file():
+            try:
+                files.append((path.stat().st_size, path))
+            except OSError:
+                continue
     return sorted(files, reverse=True)[:limit]
 
 
