@@ -9,6 +9,13 @@ from analyze import format_size, largest_files, main
 
 
 class AnalyzeTests(unittest.TestCase):
+    def test_rejects_non_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "file.txt"
+            path.write_text("content")
+            with self.assertRaises(NotADirectoryError):
+                largest_files(path)
+
     def test_returns_largest_files_first(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
