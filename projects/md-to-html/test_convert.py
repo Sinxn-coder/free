@@ -4,6 +4,10 @@ from convert import convert
 
 
 class ConvertTests(unittest.TestCase):
+    def test_converts_inline_code(self):
+        result = convert("Use `print(1)` here.")
+        self.assertIn("<code>print(1)</code>", result)
+
     def test_converts_headings_and_bold_text(self):
         result = convert("# Title\n\nThis is **important**.")
         self.assertIn("<h1>Title</h1>", result)
