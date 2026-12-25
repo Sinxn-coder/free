@@ -21,7 +21,7 @@ def statistics(text: str) -> dict[str, int]:
     return {
         "characters": len(text),
         "words": len(words),
-        "lines": text.count("\n") + (1 if text else 0),
+        "lines": len(text.splitlines()) if text else 0,
         "reading_minutes": max(1, round(len(words) / 200)),
         "unique_words": len(set(words)),
         "paragraphs": paragraphs,
