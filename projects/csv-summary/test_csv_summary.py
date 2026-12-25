@@ -9,6 +9,13 @@ from csv_summary import CsvSummaryError, main, summarize_csv
 
 
 class CsvSummaryTests(unittest.TestCase):
+    def test_rejects_duplicate_column_names(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = self.write_csv(directory, "name,Name\nAda,London\n")
+
+            with self.assertRaisesRegex(CsvSummaryError, "duplicate column names"):
+                summarize_csv(path)
+
     def write_csv(self, directory: str, content: str) -> Path:
         path = Path(directory) / "input.csv"
         path.write_text(content, encoding="utf-8")

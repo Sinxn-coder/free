@@ -20,6 +20,11 @@ def summarize_csv(path: Path) -> tuple[int, list[str], list[int]]:
                 raise CsvSummaryError("CSV file is empty or has no header") from error
             if not columns:
                 raise CsvSummaryError("CSV file is empty or has no header")
+            if any(not column.strip() for column in columns):
+                raise CsvSummaryError("CSV file has one or more blank column names")
+            normalized_columns = [column.strip().lower() for column in columns]
+            if len(normalized_columns) != len(set(normalized_columns)):
+                raise CsvSummaryError("CSV file has duplicate column names")
 
             counts = [0] * len(columns)
             row_count = 0
