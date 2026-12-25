@@ -10,6 +10,8 @@ DATA_FILE = Path(__file__).with_name("urls.json")
 
 
 def shorten(url: str, mappings: dict[str, str]) -> str:
+    if not url or not url.strip():
+        raise ValueError("URL cannot be empty")
     digest = hashlib.sha256(url.encode()).hexdigest()
     for length in range(8, len(digest) + 1):
         code = digest[:length]
