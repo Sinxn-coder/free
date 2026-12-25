@@ -6,6 +6,13 @@ from tree_view import render
 
 
 class TreeViewTests(unittest.TestCase):
+    def test_rejects_file_as_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "file.txt"
+            file.touch()
+            with self.assertRaises(NotADirectoryError):
+                render(file)
+
     def test_renders_nested_names(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
