@@ -6,6 +6,10 @@ import string
 
 
 def generate_password(length: int, use_symbols: bool = True) -> str:
+    if isinstance(length, bool) or not isinstance(length, int):
+        raise TypeError("length must be an integer")
+    if not isinstance(use_symbols, bool):
+        raise TypeError("use_symbols must be a boolean")
     if length < 4:
         raise ValueError("length must be at least 4")
 
