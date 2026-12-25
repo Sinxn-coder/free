@@ -54,6 +54,8 @@ def find_duplicates(directory: Path) -> ScanResult:
         subdirectories.sort()
         for filename in sorted(filenames):
             path = Path(current) / filename
+            if path.is_symlink():
+                continue
             try:
                 size = path.stat().st_size
             except OSError as error:
