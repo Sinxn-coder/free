@@ -13,7 +13,12 @@ QUOTES = {
 
 def random_quote(category: str | None = None, seed: int | None = None) -> str:
     generator = random.Random(seed)
-    choices = QUOTES.get(category, sum(QUOTES.values(), [])) if category else sum(QUOTES.values(), [])
+    if category is not None:
+        if category not in QUOTES:
+            raise ValueError(f"unknown category: {category}")
+        choices = QUOTES[category]
+    else:
+        choices = sum(QUOTES.values(), [])
     if not choices:
         raise ValueError(f"unknown category: {category}")
     return generator.choice(choices)
