@@ -9,6 +9,21 @@ from duplicate_finder import file_digest, find_duplicates, main
 
 
 class DuplicateFinderTests(unittest.TestCase):
+    @unittest.skipUnless(hasattr(__import__("os"), "symlink"), "symlinks unavailable")
+    def test_ignores_symbolic_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "target.txt"
+            target.write_bytes(b"same")
+            link = root / "link.txt"
+            try:
+                link.symlink_to(target)
+            except OSError:
+                self.skipTest("symlinks unavailable")
+
+            result = find_duplicates(root)
+
+            self.assertEqual(result.duplicates, ())
     def test_finds_identical_files_recursively(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
