@@ -5,6 +5,8 @@ from pathlib import Path
 
 
 def render(root: Path, max_depth: int = 3, no_hidden: bool = False) -> list[str]:
+    if not root.is_dir():
+        raise NotADirectoryError(f"not a directory: {root}")
     lines = [root.name]
 
     def visit(directory: Path, prefix: str, depth: int) -> None:
