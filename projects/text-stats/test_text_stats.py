@@ -4,6 +4,9 @@ from text_stats import statistics
 
 
 class TextStatsTests(unittest.TestCase):
+    def test_counts_lone_carriage_return_as_line_break(self):
+        self.assertEqual(statistics("one\rtwo")["lines"], 2)
+
     def test_counts_text(self):
         result = statistics("Hello world\nHello")
         self.assertEqual(result["words"], 3)
