@@ -6,6 +6,10 @@ from shortener import shorten
 
 
 class ShortenerTests(unittest.TestCase):
+    def test_rejects_empty_url(self):
+        with self.assertRaisesRegex(ValueError, "URL cannot be empty"):
+            shorten("   ", {})
+
     def test_uses_first_eight_digest_characters(self):
         mappings = {}
         url = "https://example.com"
